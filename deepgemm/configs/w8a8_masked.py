@@ -80,7 +80,7 @@ def _config_file_candidates(
     cu_candidates = ()
     if num_cus is not None and num_cus > 0:
         cu_candidates = tuple(f"{os.path.splitext(path)[0]}_CU{num_cus}.json" for path in arch_candidates)
-        return cu_candidates
+        return (*cu_candidates, *arch_candidates)
     return arch_candidates
 
 
